@@ -14,10 +14,23 @@ def make_backround(screen):
         screen.blit(tile, ((8*TS) + (i*TS), (8.125 * TS)), stone_block)
     for i in range(7):
         screen.blit(tile, ((8*TS) + (i*TS), (7.75 *TS)), stone_block)
-    #screen.blit(tile, (TS*5, 9*TS), (4*TS, 0, 20, 50))
+    for i in range(7):
+        screen.blit(tile, ((8*TS) +(i*TS), (7.4 * TS)), stone_block)
+    for i in range(6):
+        screen.blit(tile, ((9*TS) + (i*TS), (7 *TS)), stone_block)
+    """
+    for i in range(5):
+        screen.blit(tile, ((14 *TS), ((7 * TS)) - (i*TS)), stone_block)
+    for i in range(5):
+        screen.blit(tile, ((13 *TS), ((7 * TS)) - (i*TS)), stone_block)
+    """
+    screen.blit(tile, ((12*TS), (2*TS)), stone_block)
+    screen.blit(tile, ((13*TS), (2*TS)), stone_block)
     screen.blit(tile, (TS * 5 , 8.125* TS),stairs)
     screen.blit(tile, (TS*6, 8.125 *TS), stone_block)
     screen.blit(tile, (TS * 6, 7.75*TS), stairs)
     screen.blit(tile, (TS*7, 8.125 *TS), stone_block)
-    screen.blit(tile, (TS * 7, 7.75*TS), stone_block)     
+    screen.blit(tile, (TS * 7, 7.75*TS), stone_block)
+    screen.blit(tile, (TS *7 , 7.4 * TS), stairs)
+    screen.blit(tile, (TS *8, 7 * TS), stairs)
     
