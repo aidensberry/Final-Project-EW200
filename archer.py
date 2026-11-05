@@ -19,10 +19,18 @@ class Archer(pygame.sprite.Sprite):
                                 
             
             if event.key==pygame.K_LEFT:
-                self.vx -= ARCHER_SPEED
+                if self.vx > 0:
+                    self.vx = 1
+                if self.vx > -5:
+                    self.vx -= ARCHER_SPEED
+                self.image = pygame.image.load("archer_left.png")
+                self.image.set_colorkey((255,0,255))
             if event.key==pygame.K_RIGHT:
-                self.vx +=ARCHER_SPEED
-    
+                if self.vx < 0:
+                    self.vx = -1
+                if self.vx < 5:
+                    self.vx +=ARCHER_SPEED
+                self.image = pygame.image.load("archer.png")
     def update(self):
         if self.rect.bottom > 640:
             self.rect.bottom = 640

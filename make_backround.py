@@ -11,6 +11,7 @@ class Backround(pygame.sprite.Sprite):
     def __init__(self):
         super().__init__()
         self.image = pygame.Surface((960, 640))
+        self.image.fill((88, 122, 119))
         tile = pygame.image.load("blockPack_tilesheet.png")
         for i in range(15):
             self.image.blit(tile, (TS * i , 8.5* TS), stone_block)
