@@ -1,6 +1,6 @@
 import pygame
 import random
-ZOMBIE_SPEED = 5
+ZOMBIE_SPEED = 3
 TL = 64
 class Zombie(pygame.sprite.Sprite):
     def __init__(self, x, y):
@@ -24,3 +24,5 @@ class Zombie(pygame.sprite.Sprite):
             m = self.rect.x - (5*64)
             self.rect.y = (-0.4*m) + (7*64)
         self.rect.x += self.vx
+    
+        

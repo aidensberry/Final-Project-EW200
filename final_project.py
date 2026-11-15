@@ -7,7 +7,7 @@ from make_backround import Backround
 from archer import Archer
 from arrow import Arrow
 from zombie import Zombie
-
+count = 1
 # randomly decide backround music
 backround_music= ('mario_music_1.mp3', 'pvz_music1.mp3','pvz2.mp3')
 x = random.randint(0,2)
@@ -21,8 +21,10 @@ backround = Backround()
 archer = Archer(900,6*64)
 running = True
 arrows = pygame.sprite.Group()
+zombies = pygame.sprite.Group()
 ARROW_SPEED = 20
 zombie = Zombie(0,525)
+zombies.add(zombie)
 while running:
     for event in pygame.event.get():
         
@@ -48,7 +50,7 @@ while running:
             if event.key == pygame.K_SPACE:
                 if archer.vy == 0:
                     archer.jump()
-                    print(archer.vy)
+                    
                 
     
     backround.draw_backround(screen)
@@ -56,23 +58,31 @@ while running:
     archer.draw(screen)
     arrows.update()
     arrows.draw(screen)
-    zombie.update()
-    zombie.draw(screen)
+    zombies.update()
+    zombies.draw(screen)
     
     pygame.display.flip()
     
     for arrow in arrows:
-        if arrow.rect.colliderect(zombie.rect):
+        for zombie in zombies:
+            if arrow.rect.colliderect(zombie.rect):
+                zombie.kill()
+                arrow.kill()
+                if len(zombies) == 0:
+                    count += 1
+                    for i in range(count):
+                        zombie = Zombie (random.randint(0,300), 500)
+                        zombie.update()
+                        zombies.add(zombie)
+    for zombie in zombies:           
+        if archer.rect.colliderect(zombie.rect):
+            backround_music_play.set_volume(0)
+            pygame.mixer.Sound.play(death_sound)
+            sleep(7)
             running = False
-            print("you win")
-    if archer.rect.colliderect(zombie.rect):
-        backround_music_play.set_volume(0)
-        pygame.mixer.Sound.play(death_sound)
-        sleep(7)
-        running = False
-        print("you lose")
+            print("you lose")
     
-    
+    print(len(zombies))
     clock.tick(60)
 
 pygame.quit()
