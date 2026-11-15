@@ -1,9 +1,19 @@
 import pygame
 import math
+import random
+from time import sleep
+pygame.init()
 from make_backround import Backround
 from archer import Archer
 from arrow import Arrow
 from zombie import Zombie
+
+# randomly decide backround music
+backround_music= ('mario_music_1.mp3', 'pvz_music1.mp3','pvz2.mp3')
+x = random.randint(0,2)
+backround_music_play = pygame.mixer.Sound(backround_music[x])
+pygame.mixer.Sound.play(backround_music_play)
+death_sound = pygame.mixer.Sound('death_video.mp3')
 clock = pygame.time.Clock()
 screen = pygame.display.set_mode((960, 640))
 screen.fill((184, 212, 224))
@@ -38,8 +48,9 @@ while running:
             if event.key == pygame.K_SPACE:
                 if archer.vy == 0:
                     archer.jump()
+                    print(archer.vy)
                 
-                
+    
     backround.draw_backround(screen)
     archer.update()
     archer.draw(screen)
@@ -47,6 +58,7 @@ while running:
     arrows.draw(screen)
     zombie.update()
     zombie.draw(screen)
+    
     pygame.display.flip()
     
     for arrow in arrows:
@@ -54,8 +66,12 @@ while running:
             running = False
             print("you win")
     if archer.rect.colliderect(zombie.rect):
+        backround_music_play.set_volume(0)
+        pygame.mixer.Sound.play(death_sound)
+        sleep(7)
         running = False
         print("you lose")
+    
     
     clock.tick(60)
 
