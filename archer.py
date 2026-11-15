@@ -1,6 +1,7 @@
 import pygame
 ARCHER_SPEED = 1
 TL = 64
+
 class Archer(pygame.sprite.Sprite):
     def __init__(self, x,y):
         super().__init__()
@@ -32,26 +33,41 @@ class Archer(pygame.sprite.Sprite):
                     self.vx +=ARCHER_SPEED
                 self.image = pygame.image.load("archer.png")
     def update(self):
-        if self.rect.bottom > 640:
-            self.rect.bottom = 640
-            self.vy = 0
-        if self.rect.top < 0:
-            self.rect.top = 0
-            self.vy = 0
         if self.rect.right > 960:
             self.rect.right = 960
             self.vx = 0
         if self.rect.left < 0:
             self.rect.left = 0
             self.vx = 0
-        if self.rect.x > (9*64):
-            self.rect.y = (6.5*64)
-        if self.rect.x > 5*TL and self.rect.x < 9*64:
-            m = self.rect.x - (5*64)
-            self.rect.y = (-0.4*m) + (8*64)
-        self.rect.x += self.vx
+        if self.vy == 0:
+            if self.rect.x > (9*64):
+                self.rect.y = (6.5*64)
+                
+            if self.rect.x > 5*TL and self.rect.x < 9*64:
+                m = self.rect.x - (5*64)
+                self.rect.y = (-0.4*m) + (8*64)
+                self.vy = 0
         
+        if self.vy > 0:
+            self.vy -= .1
+            
+        if self.rect.y < (5*64) and self.rect.x > (9*64):
+            self.vy += -.1
+        if self.vy < 0 and self.rect.y > (6.5*64):
+            if self.rect.x > (9*64):
+                self.vy = 0
+                self.rect.y = 6.5 *64
+                
+        self.rect.x += self.vx
+        self.rect.y -= self.vy
+    def get_x(self):
+        return self.rect.x
+    def get_y(self):
+        return self.rect.y
     
+    def jump(self):
+        self.vy = 9
+        
         
             
         
