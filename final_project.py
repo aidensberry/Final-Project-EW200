@@ -25,13 +25,13 @@ zombies = pygame.sprite.Group()
 ARROW_SPEED = 20
 zombie = Zombie(0,525)
 zombies.add(zombie)
+score = 0
 while running:
     for event in pygame.event.get():
         
         if event.type == pygame.QUIT:
             running = False
         if event.type == pygame.MOUSEBUTTONDOWN:
-            print("LAUNCH")
             x = archer.get_x()
             y = archer.get_y()
             cursor_x, cursor_y = pygame.mouse.get_pos()
@@ -66,25 +66,40 @@ while running:
     for arrow in arrows:
         for zombie in zombies:
             if arrow.rect.colliderect(zombie.rect):
+                score += 100
                 zombie.kill()
                 arrow.kill()
                 if len(zombies) == 0:
                     count += 1
+                    speed_count = 3
                     for i in range(count):
-                        zombie = Zombie (random.randint(0,300), 500)
-                        zombie.update()
-                        zombies.add(zombie)
+                        # need to make the zombies spawn on opposite side as archer
+                        if archer.rect.x >= 500:
+                            zombie = Zombie (random.randint(0,300), 500)
+                            zombie.update()
+                            zombies.add(zombie)
+                            speed_count += 2
+                            zombie.vx = random.randint(2,speed_count)
+                        elif archer.rect.x < 500:
+                            zombie = Zombie (random.randint(600,900), 500)
+                            zombie.update()
+                            speed_count += 2
+                            zombie.vx = random.randint(2,speed_count)
+                            zombies.add(zombie)
     for zombie in zombies:           
-        if archer.rect.colliderect(zombie.rect):
+        
+        if zombie.rect.collidepoint(archer.x, archer.y):
             backround_music_play.set_volume(0)
             pygame.mixer.Sound.play(death_sound)
             sleep(7)
             running = False
             print("you lose")
     
-    print(len(zombies))
+    
+    score += 1
+    
     clock.tick(60)
-
+print(score)
 pygame.quit()
 
 """

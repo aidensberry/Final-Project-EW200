@@ -81,6 +81,8 @@ class Archer(pygame.sprite.Sprite):
             
         self.rect.x += self.vx
         self.rect.y -= self.vy
+        self.x = self.rect.x + 45
+        self.y = self.rect.y - 40
     def get_x(self):
         return self.rect.x
     def get_y(self):

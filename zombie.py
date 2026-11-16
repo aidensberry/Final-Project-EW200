@@ -24,5 +24,5 @@ class Zombie(pygame.sprite.Sprite):
             m = self.rect.x - (5*64)
             self.rect.y = (-0.4*m) + (7*64)
         self.rect.x += self.vx
-    
+        
         
