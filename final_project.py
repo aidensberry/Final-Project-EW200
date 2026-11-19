@@ -1,6 +1,7 @@
 import pygame
 import math
 import random
+from utilities import *
 from time import sleep
 pygame.init()
 from make_backround import Backround
@@ -26,12 +27,26 @@ ARROW_SPEED = 20
 zombie = Zombie(0,525)
 zombies.add(zombie)
 score = 0
+going = True
+while going:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            quit_game()
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            going = False
+            
+    screen.fill((138, 235, 225))
+    screen.blit(text, text_rect)
+    screen.blit(text2,text2_rect)
+    pygame.display.flip()
 while running:
+    arrows_num = 0
     for event in pygame.event.get():
         
         if event.type == pygame.QUIT:
-            running = False
+            quit_game()
         if event.type == pygame.MOUSEBUTTONDOWN:
+            
             x = archer.get_x()
             y = archer.get_y()
             cursor_x, cursor_y = pygame.mouse.get_pos()
@@ -41,10 +56,12 @@ while running:
             
             vx = math.cos(angle)*ARROW_SPEED * -1
                 
-            vy = -1 * math.sin(angle)*ARROW_SPEED 
-            
-            arrow = Arrow((x,y), vx, vy)
-            arrows.add(arrow)
+            vy = -1 * math.sin(angle)*ARROW_SPEED
+            if arrows_num <=2:
+                if len(arrows) < 2:
+                    arrow = Arrow((x,y), vx, vy)
+                    arrows.add(arrow)
+                arrows_num += 1
         archer.handle_event_move(event)
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_SPACE:
@@ -94,11 +111,33 @@ while running:
             sleep(7)
             running = False
             print("you lose")
-    
+    for arrow in arrows:
+        if arrow.x > 1000:
+            arrow.kill()
+        if arrow.x < 0:
+            arrow.kill()
+        if arrow.y > 640:
+            arrow.kill()
     
     score += 1
     
     clock.tick(60)
+my_font2 = pygame.font.Font("orange juice 2.0.ttf",35)
+text3 = my_font2.render(f"You lost. Your score was {score}", True, (255,0,0))
+text3_rect = text3.get_rect()
+text3_rect.center = (500,320)
+running = True
+while running == True:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            quit_game()
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            running = False
+            
+    screen.fill((231, 247, 124))
+    screen.blit(text3, text3_rect)
+    
+    pygame.display.flip()
 print(score)
 pygame.quit()
 

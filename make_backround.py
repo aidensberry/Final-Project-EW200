@@ -28,8 +28,7 @@ class Backround(pygame.sprite.Sprite):
     
         
     
-        self.image.blit(tile, ((12*TS), (2*TS)), stone_block)
-        self.image.blit(tile, ((13*TS), (2*TS)), stone_block)
+        
         self.image.blit(tile, (TS * 5 , 8.125* TS),stairs)
         self.image.blit(tile, (TS*6, 8.125 *TS), stone_block)
         self.image.blit(tile, (TS * 6, 7.75*TS), stairs)
