@@ -12,3 +12,8 @@ You control the archers movements with the arrow keys and the space bar. The spa
 * Keyboard King - Pushing the left and right arrow keys moves the archer left or right. Also, pressing the spacebar allows the archer to jump
 * Tiler - In make_backround.py, I use the blockPack_tilesheet.png tilesheet to construct the background of the game.
 * Sound Blaster - There are fun (to me) sound effects for both the archer's death and the zombies death.
+* Level Up - My game has the feature of every time that you kill every zombie another wave comes, but the waves get bigger and bigger each time, so the game gets harder and harder each time. (REF final_project.py lines 91/92)
+* Points-r-us -  The player score is tracked, and is based off of time (ticks) and zombie kills. (REF line 85, 124). The score is then displayed when you die (Line 128)
+* Physical -  The physics included was gravity, to bring him back down after jumping. This was displayed in the archer's jumps. This is present in the Update function in archer.py. I also used gravity in the arrows
+* Tricky Trig - The trig used in my game is based on where the mouse is, and figuring out the angle that the mouse is. I used arctangent of the mouse position to get the angle, and then used the sin (vertical component), to determine the vy of the arrows. (REF finalgame.py lines 50-59)
+* Shooter - I use the archer's arrows to kill the zombies. I made them sprites, and only allow two to be shot per second using a spritegroup
