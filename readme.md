@@ -17,3 +17,7 @@ You control the archers movements with the arrow keys and the space bar. The spa
 * Physical -  The physics included was gravity, to bring him back down after jumping. This was displayed in the archer's jumps. This is present in the Update function in archer.py. I also used gravity in the arrows
 * Tricky Trig - The trig used in my game is based on where the mouse is, and figuring out the angle that the mouse is. I used arctangent of the mouse position to get the angle, and then used the sin (vertical component), to determine the vy of the arrows. (REF finalgame.py lines 50-59)
 * Shooter - I use the archer's arrows to kill the zombies. I made them sprites, and only allow two to be shot per second using a spritegroup
+* Tick Tock - I use time as one component of the player's final score, with zombie kills being the other factor
+* Fancy Fonts - I use the font "orange juice" for the loading screen and exit screen of my game
+* The Walls are Hard - In archer.py and zombie.py, I hard coded the floors in, so that the sprites cannot just go right into the floors. Also they cannot hit the left and right walls of the screen.
+* Great Graphics - For the archer, when you hit left, the image switches to the archer image facing to the left, and vice versa for the right (REF archer.py lines 27-34)
